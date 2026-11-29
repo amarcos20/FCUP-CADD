@@ -7,6 +7,7 @@ Não precisa de PyMOL — lê o PDB à mão:
 
     python3 scripts/02_distancias.py 35
     python3 scripts/02_distancias.py 35 3      # outra pose
+    python3 scripts/02_distancias.py 35 1 --original   # composto por modificar
 
 Classificação das ligações de hidrogénio: A (aceitável) até 3,5 A,
 WA (weakly acceptable) entre 3,5 e 4,0 A. Confirmar o critério no protocolo
@@ -62,7 +63,9 @@ def tipo_hb(d):
 
 def medir(inib, pose=1):
     """{(lig, resnum, atomo_rec): distância} para todos os pares."""
-    caminho = os.path.join(RAIZ, f"mod_inhibitor_{inib.num}", inib.pdb)
+    # Os originais trazem a sua própria pasta (inhibitor_NN) no pairs.py.
+    pasta = getattr(inib, "pasta", f"mod_inhibitor_{inib.num}")
+    caminho = os.path.join(RAIZ, pasta, inib.pdb)
     ligando, receptor = ler_pose(caminho, pose)
     if not ligando:
         raise SystemExit(f"nenhum átomo UNL na pose {pose} de {caminho}")
@@ -76,13 +79,17 @@ def medir(inib, pose=1):
     return medidas
 
 
-def main(num, pose=1):
-    inib = pairs.carregar(num)
+def main(num, pose=1, original=False):
+    inib = pairs.carregar_original(num) if original else pairs.carregar(num)
     medidas = medir(inib, pose)
 
-    print(f"inibidor {inib.num} modificado — {inib.pdb}, pose {pose}")
-    print(f"score SeamDock: {inib.score} kcal/mol "
-          f"(por modificar: {inib.score_original})\n")
+    estado = "por modificar" if original else "modificado"
+    print(f"inibidor {inib.num} {estado} — {inib.pdb}, pose {pose}")
+    if original:
+        print(f"score SeamDock: {inib.score} kcal/mol\n")
+    else:
+        print(f"score SeamDock: {inib.score} kcal/mol "
+              f"(por modificar: {inib.score_original})\n")
 
     for lista, titulo, _, _, classificar in inib.seccoes():
         print(titulo.replace("Analysing the ", "").capitalize())
@@ -101,6 +108,8 @@ def main(num, pose=1):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
+    args = [a for a in sys.argv[1:] if a != "--original"]
+    if not args:
         sys.exit(__doc__)
-    main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 1)
+    main(args[0], int(args[1]) if len(args) > 1 else 1,
+         original="--original" in sys.argv)

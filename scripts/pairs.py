@@ -130,6 +130,94 @@ def carregar(num):
     return Inibidor(str(num))
 
 
+# ----------------------------------------------------------------------
+# Inibidores POR MODIFICAR (originais).
+#
+# Acrescentado para a apresentação do Work 7: permite calcular as distâncias
+# dos compostos de partida a partir dos PDB (inhibitor_06/06_d.pdb e
+# inhibitor_35/35_d.pdb) em vez de as copiar à mão para os slides.
+#
+# Os pares vêm das tabelas das fichas já corrigidas, inhibitor_06.docx e
+# inhibitor_35.docx. Duas selecções de átomo tinham sido corrigidas nessas
+# fichas e são estas que valem: N7--Met58-SD = 3,91 A no 06 e
+# N4--Ser153-OG = 2,90 A no 35 (e não os antigos 6,44 e 5,19 A).
+#
+# Estrutura igual à de INIBIDORES, para reutilizar `02_distancias.ler_pose`.
+# Não é usado pelos scripts 01-05, que tratam apenas dos modificados.
+# ----------------------------------------------------------------------
+
+ORIGINAIS = {
+    "06": {
+        "chembl": "CHEMBL574738",
+        "nome": "AST-487",
+        "pasta": "inhibitor_06",
+        "pdb": "06_d.pdb",
+        "score": -7.7,
+        "ionic": [],
+        "hbond": [
+            ("N7", 58, "Met", "SD"),
+            ("O1", 149, "Asp", "OD2"),
+        ],
+        "weak_hbond": [
+            ("C25", 58, "Met", "SD"),
+            ("C25", 149, "Asp", "O"),
+            ("C2", 153, "Ser", "OG"),
+            ("C2", 168, "Lys", "O"),
+        ],
+        "hydrophobic": [
+            ("C23", 61, "Ile", "CD"),
+            ("C11", 130, "Arg", "CB"),
+            ("F3", 131, "Asp", "CB"),
+            ("F2", 169, "Phe", "CD2"),
+        ],
+    },
+    "35": {
+        "chembl": "CHEMBL189963",
+        "nome": "PALBOCICLIB",
+        "pasta": "inhibitor_35",
+        "pdb": "35_d.pdb",
+        "score": -8.9,
+        "ionic": [
+            ("N1", 149, "Asp", "OD1"),
+        ],
+        "hbond": [
+            ("N7", 149, "Asp", "OD2"),
+            ("N2", 149, "Asp", "OD2"),
+            ("N6", 149, "Asp", "OD2"),
+            ("N4", 153, "Ser", "OG"),
+        ],
+        "weak_hbond": [
+            ("C11", 54, "Glu", "OE2"),
+            ("C11", 149, "Asp", "O"),
+            ("C21", 149, "Asp", "OD2"),
+            ("C16", 149, "Asp", "OD2"),
+            ("O2", 148, "Ala", "CA"),
+        ],
+        "hydrophobic": [
+            ("C2", 57, "Val", "CG1"),
+            ("C20", 61, "Ile", "CD"),
+            ("C12", 67, "Val", "CG1"),
+            ("C5", 122, "Leu", "CD1"),
+            ("C4", 127, "Phe", "CB"),
+            ("C8", 149, "Asp", "CB"),
+        ],
+    },
+}
+
+
+def carregar_original(num):
+    """Dados do inibidor por modificar, com a mesma interface de `carregar`."""
+    num = str(num)
+    if num not in ORIGINAIS:
+        raise KeyError(f"inibidor {num} não está em ORIGINAIS; "
+                       f"conhecidos: {', '.join(sorted(ORIGINAIS))}")
+    inib = Inibidor.__new__(Inibidor)
+    inib.num = num
+    for chave, valor in ORIGINAIS[num].items():
+        setattr(inib, chave, valor)
+    return inib
+
+
 def label(resnum, resname, atom):
     """Etiqueta no formato usado nas fichas, ex. 'Asp149-OD1'."""
     return f"{resname}{resnum}-{atom}"
