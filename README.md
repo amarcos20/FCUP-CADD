@@ -9,6 +9,8 @@ ADMET previstas pelo SwissADME.
 > Os resultados não demonstram atividade biológica, segurança, absorção ou
 > biodisponibilidade experimental.
 
+**Apresentação e relatório online:** https://amarcos20.github.io/FCUP-CADD/ (gerados a partir dos PDFs de `documentos/`)
+
 ## Conteúdo
 
 | Pasta/ficheiro | Conteúdo |
@@ -18,6 +20,8 @@ ADMET previstas pelo SwissADME.
 | `scripts/` | Ferramentas para calcular distâncias, auditar sessões PyMOL, gerar sessões e fichas, e criar a apresentação. |
 | `outputs/inhibitor_06/`, `outputs/inhibitor_35/` | Comparações ADMET, resumo em Markdown e gráficos SVG por inibidor. |
 | `outputs/Work7_ADMET_Abl.pptx` | Apresentação PowerPoint comparativa do Work 7. |
+| `documentos/` | Apresentação e relatório do Work 7 em PDF (e a apresentação editável em PPTX), `enunciado/` e `versoes-anteriores/`. |
+| `docs/` | Site do GitHub Pages, gerado por `scripts/build_pages.py` a partir dos PDFs. |
 | `compare_admet.py` | Comparador reprodutível dos CSV SwissADME. |
 
 ## Requisitos
@@ -170,3 +174,16 @@ relatório SeamDock antes de atualizar uma ficha.
 - [Relatório ADMET do inibidor 35](outputs/inhibitor_35/admet_comparison_summary.md)
 - [Comparações ADMET do inibidor 06](outputs/inhibitor_06/admet_comparison.csv)
 - [Comparações ADMET do inibidor 35](outputs/inhibitor_35/admet_comparison.csv)
+
+## Atualizar o site
+
+Depois de alterar um PDF em `documentos/`:
+
+```bash
+python scripts/build_pages.py --out docs --title "CADD: inibidores da tirosina cinase Abl" \
+  --slides documentos/Apresentacao_Work7_Abl.pdf --slides-title "Apresentação do Work 7" \
+  --doc documentos/Relatorio_Work7_Abl.pdf --doc-title "Relatório" \
+  --download documentos/Apresentacao_Work7_Abl.pdf --download documentos/Relatorio_Work7_Abl.pdf
+```
+
+Requer `pdftoppm` e `pdfinfo` (poppler-utils).
