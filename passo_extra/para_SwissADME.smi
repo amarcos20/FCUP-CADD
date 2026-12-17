@@ -1,0 +1,8 @@
+CCN1CCN(Cc2ccc(NC(=O)Nc3ccc(Oc4cc(NC)ncn4)cc3)cc2C(F)(F)F)CC1 06_original_AST487
+CC(=O)c1c(C)c2cnc(Nc3ccc(N4CCNCC4)cn3)nc2n(C2CCCC2)c1=O 35_original_palbociclib
+CCN1CCN(Cc2ccc(NC(=CO)Nc3ccc(Oc4cc(NC)ncn4)cc3)cc2C(F)(F)F)CC1 06_mod_enol
+CC(=O)c1c(C)c2cnc(Nc3ccc(N4CCN(O)CC4)cn3)nc2n(C2CCCC2)c1=O 35_mod_NOH
+CNc1cc(Oc2ccc(NC(=O)Nc3ccc(CN4CCOCC4)c(C(F)(F)F)c3)cc2)ncn1 06_prop1_morfolina
+CCN1CCN(Cc2ccc(NC(=O)Nc3ccc(Oc4cc(N)ncn4)cc3)cc2C(F)(F)F)CC1 06_prop2_6NH2
+Nc1cc(Oc2ccc(NC(=O)Nc3ccc(CN4CCOCC4)c(C(F)(F)F)c3)cc2)ncn1 06_prop3_morfolina_e_6NH2
+Cc1c(C)c2cnc(Nc3ccc(N4CCN(O)CC4)cn3)nc2n(C2CCCC2)c1=O 35_prop_NOH_acetil_metilo
