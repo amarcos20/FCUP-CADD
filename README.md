@@ -9,7 +9,7 @@ ADMET previstas pelo SwissADME.
 > Os resultados não demonstram atividade biológica, segurança, absorção ou
 > biodisponibilidade experimental.
 
-**Apresentação e relatório online:** https://amarcos20.github.io/FCUP-CADD/ (gerados a partir dos PDFs de `documentos/`)
+**Apresentação final e relatório online:** https://amarcos20.github.io/FCUP-CADD/ (gerados a partir dos PDFs de `documentos/`)
 
 ## Conteúdo
 
@@ -19,8 +19,10 @@ ADMET previstas pelo SwissADME.
 | `mod_inhibitor_06/`, `mod_inhibitor_35/` | Estruturas modificadas, poses de docking, sessões PyMOL, fichas e CSV SwissADME. |
 | `scripts/` | Ferramentas para calcular distâncias, auditar sessões PyMOL, gerar sessões e fichas, e criar a apresentação. |
 | `outputs/inhibitor_06/`, `outputs/inhibitor_35/` | Comparações ADMET, resumo em Markdown e gráficos SVG por inibidor. |
-| `outputs/Work7_ADMET_Abl.pptx` | Apresentação PowerPoint comparativa do Work 7. |
-| `documentos/` | Apresentação e relatório do Work 7 em PDF (e a apresentação editável em PPTX), `enunciado/` e `versoes-anteriores/`. |
+| `documentos/` | Apresentação final e relatório do Work 7 (PDF; apresentação também em PPTX), `propostas-alternativas/` (slides do passo extra e apêndice), `enunciado/` e `versoes-anteriores/`. |
+| `figuras/estruturas/` | Estruturas 2D usadas nos slides de docking. |
+| `testes/06/` | Propostas do 06 que mantêm o enol e encurtam a cauda (metilpiperazina e azetidina): SDF, SeamDock e SwissADME. |
+| `passo_extra/` | Propostas adicionais, relatórios SeamDock, CSV SwissADME e estruturas 2D geradas com RDKit. |
 | `docs/` | Site do GitHub Pages, gerado por `scripts/build_pages.py` a partir dos PDFs. |
 | `compare_admet.py` | Comparador reprodutível dos CSV SwissADME. |
 
@@ -29,12 +31,20 @@ ADMET previstas pelo SwissADME.
 - Python 3.10 ou superior para `compare_admet.py` e para os scripts em `scripts/`.
 - `python-docx` para criar/atualizar fichas DOCX.
 - `python-pptx` para gerar a apresentação.
+- RDKit para gerar as estruturas dos slides do passo extra.
+- Google Chrome (ou Chromium) para exportar a apresentação final para PDF.
 - PyMOL para executar scripts de auditoria ou criar sessões `.pse`.
 
 Instalação das dependências Python opcionais:
 
 ```bash
 python -m pip install python-docx python-pptx
+```
+
+Para gerar os slides do passo extra, instalar também RDKit:
+
+```bash
+python -m pip install rdkit
 ```
 
 O comparador ADMET usa apenas a biblioteca padrão do Python. Para gerar sessões
@@ -85,22 +95,33 @@ Para Log S, valores menos negativos indicam maior solubilidade. O eixo INSOLU
 pode aparecer com convenção de sinal diferente no guião da unidade curricular;
 confirmar o limite e o sinal com o docente antes da entrega.
 
-## Apresentação PowerPoint
+## Apresentação final (Work 7)
 
-Para gerar `outputs/Work7_ADMET_Abl.pptx` a partir dos CSV e dados incluídos:
-
-```bash
-python scripts/gerar_apresentacao_admet.py
-```
-
-É possível indicar outro destino:
+`documentos/Apresentacao_Work7_Abl.pptx` (15 slides) é a versão final: análise do
+enol (06) e do N-OH (35), conclusões com as alterações escolhidas, um slide para a
+azetidina do 06 (a única proposta sem violações de Lipinski e Veber) e outro para o
+35, ambos com DOI, e apêndice. Para a regenerar e exportar o PDF:
 
 ```bash
-python scripts/gerar_apresentacao_admet.py --output /caminho/apresentacao.pptx
+python scripts/gerar_apresentacao_final.py          # só requer python-pptx
+python scripts/pptx_para_pdf.py documentos/Apresentacao_Work7_Abl.pptx   # usa o Chrome
 ```
 
-A apresentação resume o processo, o docking, os resultados ADMET, a comparação
-dos seis descritores e as limitações da interpretação in silico.
+O PDF é desenhado pelo Chrome a partir do PPTX (sem PowerPoint/LibreOffice); se
+preferirem o PDF exportado pelo PowerPoint, substituam `documentos/Apresentacao_Work7_Abl.pdf`
+e voltem a gerar o site.
+
+### Slides do passo extra
+
+As propostas alternativas (morfolina, 6-NH2, dupla; N-OH + metilo no 35) ficam em
+`documentos/propostas-alternativas/`. Para as regenerar (requer RDKit):
+
+```bash
+python scripts/gerar_apresentacao_passo_extra.py
+```
+
+O script cria `documentos/propostas-alternativas/Apresentacao_Passo_Extra_Abl.pptx`
+e as estruturas 2D em `passo_extra/figuras_rdkit/`.
 
 ## Distâncias e sessões PyMOL
 

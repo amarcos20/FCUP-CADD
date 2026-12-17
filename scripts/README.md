@@ -21,7 +21,10 @@ delas (`measure17`–`measure20`) estavam vazias.
 | `03_gerar_pml.py` | Gera o script PyMOL que monta a sessão de raiz com as medições agrupadas. |
 | `04_actualizar_ficha.py` | Preenche o `.docx`: tabelas e protocolo do PyMOL. Precisa de `python-docx`. Pode correr-se as vezes que forem precisas. |
 | `05_criar_ficha_base.py` | Cria a base de uma ficha nova, com a formatação do modelo e os campos por preencher. |
-| `gerar_apresentacao_admet.py` | Gera a apresentação PowerPoint do Work 7 para os inibidores 06 e 35. Precisa de `python-pptx`. |
+| `gerar_apresentacao_final.py` | Gera a apresentação final do Work 7 (15 slides, `documentos/Apresentacao_Work7_Abl.pptx`). Precisa de `python-pptx`. |
+| `pptx_para_pdf.py` | Exporta um `.pptx` simples para PDF com o Chrome (sem LibreOffice/PowerPoint). |
+| `build_pages.py` | Gera o site do GitHub Pages (`docs/`) a partir dos PDFs. Precisa de `pdftoppm`. |
+| `gerar_apresentacao_passo_extra.py` | Gera slides adicionais de docking, ADMET e estruturas 2D RDKit para as propostas do passo extra. Precisa de `python-pptx` e RDKit. |
 
 Todos os que recebem um inibidor tomam o número como argumento: `02`, `03` e
 `04` aceitam `06` ou `35`.
@@ -57,17 +60,32 @@ python3 scripts/04_actualizar_ficha.py $N
 
 Para abrir a sessão em vez de só a gravar, tirar o `-cq`.
 
-## Apresentação ADMET — Work 7
+## Apresentação final — Work 7
 
-Com `python-pptx` instalado, gerar a apresentação comparativa:
+Com `python-pptx` instalado e o Chrome disponível:
 
 ```bash
-python3 scripts/gerar_apresentacao_admet.py
+python3 scripts/gerar_apresentacao_final.py
+python3 scripts/pptx_para_pdf.py documentos/Apresentacao_Work7_Abl.pptx
 ```
 
-O ficheiro `outputs/Work7_ADMET_Abl.pptx` inclui o fluxo de trabalho, docking,
-propriedades SwissADME, comparação dos seis eixos e limitações para os inibidores
-06 e 35, originais e modificados.
+Inclui o docking e o ADMET previsto do enol (06) e do N-OH (35), as conclusões com
+as alterações escolhidas, um slide para a azetidina do 06 e outro para o 35 (ambos
+com DOI) e o apêndice. As estruturas 2D vêm de `figuras/estruturas/`.
+
+## Apresentação do passo extra
+
+Com `python-pptx` e RDKit instalados:
+
+```bash
+python3 scripts/gerar_apresentacao_passo_extra.py
+```
+
+O ficheiro `documentos/propostas-alternativas/Apresentacao_Passo_Extra_Abl.pptx` usa o formato 4:3 e a
+paleta da apresentação original. Valida as fórmulas dos SDF com o CSV SwissADME,
+gera as estruturas 2D e resume os scores de docking e as previsões ADMET dos
+análogos adicionais. A proposta 06·6-NH2 não tem docking documentado; as duas
+corridas da proposta combinada 06 são tratadas como uma única molécula.
 
 Parâmetros do docking, iguais para todos: caixa centrada em X=0, Y=8, Z=0,
 tamanho 21×16×40; Vina, 10 modos, energy range 5, exhaustiveness 8.

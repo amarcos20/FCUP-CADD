@@ -11,17 +11,17 @@ button:focus-visible,a.b:focus-visible{outline:3px solid #d5b9ff;outline-offset:
 #pos{min-width:56px;text-align:center;font-size:14px}
 @media(max-width:560px){#bar{gap:6px}button,a.b{padding:7px 10px}}
 </style></head><body>
-<main id="stage"><img id="slide" src="slide-01.png" alt="Slide 1 de 12"></main>
+<main id="stage"><img id="slide" src="slide-01.png" alt="Slide 1 de 15"></main>
 <nav id="bar" aria-label="Controlos">
 <a class="b" href="../" aria-label="Voltar">Início</a>
 <button id="prev" type="button" aria-label="Slide anterior">Anterior</button>
-<span id="pos" aria-live="polite">1 / 12</span>
+<span id="pos" aria-live="polite">1 / 15</span>
 <button id="next" type="button" aria-label="Slide seguinte">Seguinte</button>
 <button id="fs" type="button" aria-label="Ecrã inteiro">Ecrã inteiro</button>
 <a class="b" href="../downloads/Apresentacao_Work7_Abl.pdf" aria-label="Descarregar PDF">PDF</a>
 </nav>
 <script>
-const N=12;let i=0;const img=document.getElementById('slide'),pos=document.getElementById('pos');
+const N=15;let i=0;const img=document.getElementById('slide'),pos=document.getElementById('pos');
 function show(k){i=Math.max(0,Math.min(N-1,k));img.src='slide-'+String(i+1).padStart(2,'0')+'.png';img.alt='Slide '+(i+1)+' de '+N;pos.textContent=(i+1)+' / '+N;history.replaceState(null,'','#'+(i+1));
  for(const d of[-1,1]){const j=i+d;if(j>=0&&j<N)new Image().src='slide-'+String(j+1).padStart(2,'0')+'.png'}}
 document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
